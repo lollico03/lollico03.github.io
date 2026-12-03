@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Junior Game Developer · Portfolio</title>
+<meta name="description" content="Portfolio di un junior game developer: Unity, Unreal Engine, gameplay, UI e sistemi di gioco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f6; --surface:#ffffff; --ink:#1b1f3b; --muted:#555b7a; --line:#d3d7e6;
+  --accent:#3b4cca; --accent-ink:#ffffff; --play:#f2c94c; --play-ink:#1b1f3b;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif; --body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#161a2e;--surface:#20253f;--ink:#eceefb;--muted:#a5abcb;--line:#343a5c;--accent:#8c9bff;--accent-ink:#161a2e}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--body)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.5rem 1rem;z-index:10}
+.skip:focus{left:0}
+header.top{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.15rem var(--head);color:var(--ink);text-decoration:none}
+nav a{margin-left:1.25rem;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{color:var(--accent)}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0}
+.hero{padding:clamp(3rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem)}
+.hero h1{font-size:clamp(2.8rem,9vw,6.4rem);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.hero .engines{font:500 clamp(1.2rem,3vw,1.7rem) var(--head);margin:1rem 0 1.5rem;color:var(--accent)}
+.hero p{max-width:56ch;color:var(--muted);margin:0 0 2rem}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:.8rem 1.4rem;border-radius:10px;font-weight:600;text-decoration:none;border:0;font-size:1rem;cursor:pointer;font-family:var(--body)}
+.btn:hover{filter:brightness(1.1)}
+section{padding:clamp(2.5rem,6vw,4rem) 0}
+section>.wrap>h2,.page h2{font-size:clamp(1.7rem,4vw,2.4rem);margin-bottom:1.75rem}
+.grid{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.big{grid-column:1/-1}
+@media (min-width:760px){.card.big{flex-direction:row}.card.big .media{flex:1.3;aspect-ratio:auto;min-height:280px}.card.big .info{flex:1}}
+.media{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--line),var(--bg));display:grid;place-items:center;color:var(--muted);font-size:.9rem;overflow:hidden}
+.media img,.media video,.media iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:var(--play);color:var(--play-ink);cursor:pointer;font-size:1.5rem;display:grid;place-items:center;transition:transform .15s}
+.play:hover{transform:scale(1.08)}
+.info{padding:1.25rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.info h3{font-size:1.4rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;color:var(--muted)}
+.info p{margin:0;color:var(--muted)}
+.info .btn{align-self:flex-start;margin-top:.4rem;padding:.55rem 1.1rem}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+@media (min-width:760px){.about{grid-template-columns:1.4fr 1fr}}
+.about p{max-width:62ch;margin:0 0 1rem}
+.skills{list-style:none;padding:0;margin:0;display:grid;gap:.5rem}
+.skills li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem}
+.contacts{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;font-weight:600}
+footer{padding:2rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+/* scheda gioco */
+.page{padding:2rem 0 4rem}
+.back{display:inline-block;margin-bottom:1.5rem;font-weight:600}
+.page h1{font-size:clamp(2rem,6vw,3.6rem);letter-spacing:-.02em}
+.ctx{color:var(--accent);font-weight:600;margin:.8rem 0 1.5rem}
+.page .media{border-radius:14px;margin-bottom:1.5rem}
+.page .desc{max-width:66ch}
+.page .desc p{margin:0 0 1rem}
+.gallery{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin:0;padding:0;list-style:none}
+.gallery figure{margin:0}
+.gallery .media{margin:0;border-radius:10px}
+figcaption{font-size:.9rem;color:var(--muted);margin-top:.4rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-top:2rem}
+summary{cursor:pointer;font:800 1.2rem var(--head)}
+details .note{color:var(--muted);margin:.8rem 0 1.2rem;max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.btn.alt{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#progetti" data-home>Lorenzo Testa</a>
+    <nav aria-label="Principale">
+      <a href="#progetti" data-home>Progetti</a>
+      <a href="#chi-sono" data-home>Chi sono</a>
+      <a href="#contatti" data-home>Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenuto" tabindex="-1">
+  <div id="home">
+    <div class="wrap hero">
+      <h1>Junior Game Developer</h1>
+      <p class="engines">Unity &amp; Unreal Engine</p>
+      <p>Sviluppatore junior con predisposizione per la programmazione, la logica e i sistemi di gioco, ed esperienza in UI, audio e 2D art. Mi interessa esplorare più aspetti dello sviluppo, dal design alla narrazione.</p>
+      <a class="btn" href="#progetti" data-home>Guarda i progetti</a>
+    </div>
+
+    <section id="progetti" aria-labelledby="t-prog">
+      <div class="wrap">
+        <h2 id="t-prog">Progetti</h2>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section id="chi-sono" aria-labelledby="t-chi">
+      <div class="wrap">
+        <h2 id="t-chi">Chi sono</h2>
+        <div class="about">
+          <div>
+            <p>Nel corso degli anni ho lavorato in contesti diversi: dai progetti universitari alle Game Jam, fino a un team eterogeneo di 27 persone. Oltre al codice, so realizzare i modelli 3D di cui ho bisogno per i miei progetti: questo mi aiuta a dialogare con i reparti artistici e a comprendere l’intera pipeline di sviluppo.</p>
+            <p>Mi piace lavorare in team: ascolto con attenzione, cerco di capire il problema a fondo e propongo alternative quando serve.</p>
+          </div>
+          <ul class="skills" aria-label="Competenze">
+            <li>Unity · C#</li>
+            <li>Unreal Engine · Blueprint</li>
+            <li>UI e sistemi di gioco</li>
+            <li>Audio e 2D art</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contatti" aria-labelledby="t-con">
+      <div class="wrap">
+        <h2 id="t-con">Contatti</h2>
+        <div class="contacts">
+          <a href="mailto:testalorenzo03@gmail.com">testalorenzo03@gmail.com</a>
+          <a href="https://www.linkedin.com/in/lorenzo-testa-1ab003352/">LinkedIn</a>
+          <a href="https://github.com/tuo-utente">GitHub</a>
+          <a href="https://lollico03.itch.io/">itch.io</a>
+          <a href="cv.pdf">Scarica il CV (PDF)</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="scheda" class="wrap page" hidden></div>
+</main>
+<footer><div class="wrap">© 2026 Lorenzo Testa</div></footer>
+
+<script>
+/* ============ DATI: modifica qui i tuoi giochi ============
+   cover: immagine di copertina (es. "giochi/tirocinio/cover.jpg")
+   clip: breve MP4 (5-10 s) che parte al click sulla card; lascia "" se non c'è
+   trailer: ID del video YouTube (la parte dopo v=); lascia "" se non c'è
+   gallery / backstage: { src, alt, caption, video:true se è un MP4 }          */
+const GIOCHI = [
+  { slug:"tirocinio", big:true, titolo:"Forgetful",
+    ruolo:"System Programmer", motore:"Unreal Engine (Blueprint)", tipo:"Tirocinio · set 2025 – mar 2026", team:"Team di 27 persone",
+    breve:"Demo pubblicata su itch.io. Mi sono occupato di interfaccia in-game e non, e di sistemi di supporto.",
+    descrizione:["Ho sviluppato l’interfaccia in-game e i sistemi di menu, lavorando a stretto contatto con designer e artisti per integrare gli asset e rispettare la pipeline di un team ampio.","[Ho proposto e realizzato il sistema di dialoghi: poiché il gioco non ha veri NPC con cui parlare, ma dialoghi soprattutto narrativi e descrittivi, ho usato dei box che, entrandoci, avviano il dialogo corrispondente. Il testo compare in modo progressivo e può scorrere in due modi: automaticamente, oppure con la possibilità, per chi legge più in fretta, di completare subito la frase già letta e passare alla successiva. Era il sistema pensato fin dall’inizio per il gioco e l’ho sviluppato per intero, ma nella demo pubblicata è poco presente.]"],
+    cover:"giochi/forgetful/cover.jpg", clip:"giochi/forgetful/anteprima-card.mp4", trailer:"", trailerFile:"giochi/forgetful/trailer.mp4",
+    gallery:[
+      {src:"giochi/forgetful/world-1.jpg",alt:"Accampamento con tende blu e un carro in una valle verde, con il protagonista di spalle",caption:"L’accampamento"},
+      {src:"giochi/forgetful/world-2.jpg",alt:"Cascate su una parete di roccia chiara, con alberi dalle chiome a spirale in cima",caption:"Le cascate e la zona 2"},
+      {src:"giochi/forgetful/world-3.jpg",alt:"Mulino ad acqua accanto a un ponte di legno e a un laghetto, con colline sullo sfondo",caption:"Il mulino e la zona 3"}],
+    backstageNota:"Alcune interfacce che ho realizzato sono state modificate o rimosse durante lo sviluppo, per esigenze di design. Questi materiali sono versioni di sviluppo, non presenti nella build finale.",
+    backstage:[
+      {src:"giochi/forgetful/menu-principale.mp4",video:true,alt:"Registrazione del menu principale: Nuova Partita, Episodi, Opzioni, Esci",caption:"menu principale, selezione episodi e opzioni grafiche"},
+      {src:"giochi/forgetful/dev-ui-anteprima.jpg",alt:"Prima anteprima dell’interfaccia: barre di salute e stamina grezze, suggerimento del tasto E e icona dell’acqua",caption:"prima anteprima dell’interfaccia di gioco"},
+      {src:"giochi/forgetful/dev-blueprint-dialoghi.png",alt:"Graph Blueprint con effetto macchina da scrivere e avanzamento delle righe di dialogo",caption:"Blueprint del sistema di dialoghi (testo a comparsa progressiva)"},
+      {src:"giochi/forgetful/dev-widget-dialoghi.png",alt:"Widget della finestra di dialogo nell’editor di Unreal",caption:"widget della finestra di dialogo nell’editor"}],
+    link:[{t:"Gioca la demo su itch.io",u:"https://letsdogames.itch.io/a-forgetful-story"}] },
+
+  { slug:"tesi", titolo:"Train Man",
+    ruolo:"Solo Developer", motore:"Unity (C#)", tipo:"Progetto di tesi", team:"Sviluppato da solo",
+    breve:"Gioco progettato per essere accessibile a persone con disabilità visive, puntando principalmente sul canale uditivo.",
+    descrizione:["Gioco sviluppato da solo, progettato per essere giocabile da persone non vedenti e ipovedenti. Ho curato game design, programmazione, audio e modellazione con l’obiettivo di realizzare un’esperienza piacevole indipendentemente dai feedback visivi.","[Non è stato possibile far provare il gioco alle persone a cui è destinato. Per avere comunque un riscontro, l’ho fatto giocare a persone bendate: non equivale all’esperienza di una persona non vedente, ma è stata una simulazione utile per capire cosa significa orientarsi con il solo suono.]"],
+    cover:"giochi/train-man/cover.jpg", clip:"giochi/train-man/anteprima-card.mp4", trailer:"", trailerFile:"giochi/train-man/trailer.mp4",
+    gallery:[
+      {src:"giochi/train-man/render-corridoio.jpg",alt:"Corridoio del vagone di notte, con pavimento in legno chiaro, maniglie appese, sedili imbottiti e una porta con l’insegna Exit in fondo",caption:"Corridoio del vagone, render notturno"},
+      {src:"giochi/train-man/render-giardino.jpg",alt:"Piccolo giardino zen dietro una ringhiera di legno, con lanterna di pietra, pozzo e bambù, accanto a una finestra rotonda",caption:"Piccolo giardino zen all’interno del vagone, render notturno"},
+      {src:"giochi/train-man/render-sedili-verdi.jpg",alt:"Pianta in primo piano e, sullo sfondo, una panca con cuscini verdi a motivo di foglie sotto maniglie appese",caption:"Zona sedili, render notturno"},
+      {src:"giochi/train-man/render-lanterna.jpg",alt:"Vista bassa dai sedili verso il giardino zen, con lanterna di pietra e finestra rotonda",caption:"Vista dai sedili verso il giardino, render notturno"},
+      {src:"giochi/train-man/grigi-radio.jpg",alt:"Interno del vagone in scala di grigi, con una radio portatile appoggiata su un sedile e montagne innevate fuori dai finestrini",caption:"Schermata in-game in scala di grigi: la radio sul sedile"},
+      {src:"giochi/train-man/grigi-finestra.jpg",alt:"Angolo del vagone in scala di grigi, con un altoparlante a parete e finestrini che mostrano montagne e neve",caption:"Schermata in-game in scala di grigi: altoparlante e finestrini"}],
+    backstageNota:"", backstage:[], link:[] },
+
+  { slug:"save-as", titolo:"Save As",
+    ruolo:"Programmer &amp; 2D Artist", motore:"Unity (C#)", tipo:"Global Game Jam 2026", team:"Team di 7 persone",
+    breve:"Movimento e animazione del personaggio, SFX via codice, meccaniche di gameplay e parte degli asset 2D.",
+    descrizione:["Ho programmato il movimento del personaggio, integrando l’animazione, e diverse meccaniche di gameplay non presenti nella build finale a causa dei tempi ristretti della jam.","Ho implementato gli SFX via codice e realizzato parte degli asset 2D, tra cui la maschera di gioco e la cornice esterna."],
+    cover:"giochi/save-as/cover.jpg", clip:"giochi/save-as/anteprima-card.mp4", trailer:"", trailerFile:"giochi/save-as/trailer.mp4",
+    gallery:[
+      {src:"giochi/save-as/frame-1.jpg",alt:"Schermata di gioco dentro una finestra in stile vecchio sistema operativo, intitolata untitled_1.proj, con un riquadro selezionato su una scacchiera trasparente",caption:"La finestra di gioco, con il timer e il numero di tentativi in alto a destra"},
+      {src:"giochi/save-as/frame-2.jpg",alt:"Schermata di gioco in una finestra untitled_1.proj, con un riquadro azzurro selezionato che contiene dei personaggi",caption:"Scoperta della meccanica di gioco"},
+      {src:"giochi/save-as/frame-3.jpg",alt:"Schermata di gioco in una finestra untitled_1.proj, con un riquadro viola selezionato che contiene un oggetto rosso",caption:"Risoluzione di un puzzle"}],
+    backstageNota:"", backstage:[], link:[{t:"Gioca la demo",u:"https://globalgamejam.org/games/2026/save-5"}] },
+
+  { slug:"beyond-the-mirror", titolo:"Beyond the Mirror",
+    ruolo:"Solo Developer", motore:"Unity 2022.3.10 (C#)", tipo:"Game jam · 1 settimana", team:"Sviluppato da solo",
+    breve:"Gioco in prima persona ambientato in una soffitta. Gameplay, design e modellazione, tutto da solo.",
+    descrizione:["Progetto realizzato interamente da solo: programmazione del gameplay, game design, modellazione e integrazione degli asset. Sprite e SFX sono di terze parti."],
+    cover:"giochi/beyond-the-mirror/cover.jpg", clip:"giochi/beyond-the-mirror/anteprima-card.mp4", trailer:"", trailerFile:"giochi/beyond-the-mirror/trailer.mp4",
+    gallery:[
+      {src:"giochi/beyond-the-mirror/screen-1.jpg",alt:"Soffitta buia in prima persona, con scatoloni, uno sgabello, una finestra rotonda e una finestra rosa, e uno specchio ovale in primo piano",caption:"La mansarda"},
+      {src:"giochi/beyond-the-mirror/screen-2.jpg",alt:"Angolo della soffitta con una scala rossa, scatoloni di cartone, una sedia con una bottiglia sopra e una cornice dorata in primo piano",caption:"Angolo della mansarda con scatoloni, scala e cornice"},
+      {src:"giochi/beyond-the-mirror/screen-3.jpg",alt:"Finestra dai vetri sporchi con telaio rosa, una gabbia per uccelli in primo piano e uno specchio con tenda sulla destra",caption:"La finestra e altri scatoloni"}],
+    backstageNota:"", backstage:[], link:[{t:"Gioca la demo su itch.io",u:"https://lollico03.itch.io/beyond-the-mirror"}] },
+
+  { slug:"ashroot", titolo:"Ashroot",
+    ruolo:"Solo Developer", motore:"Unity 2022.3.10 (C#)", tipo:"Game jam · 1 settimana", team:"Sviluppato da solo",
+    breve:"Gioco in cui si affronta un albero mostruoso, con negozio di potenziamenti. Asset 3D fatti da me in Blender.",
+    descrizione:["Ho ideato il concept e programmato il gameplay e le meccaniche relative, implementando asset sviluppati in autonomia in Blender."],
+    cover:"giochi/ashroot/cover.jpg", clip:"giochi/ashroot/anteprima-card.mp4", trailer:"", trailerFile:"giochi/ashroot/trailer.mp4",
+    gallery:[
+      {src:"giochi/ashroot/screen-1.jpg",alt:"Albero mostruoso viola con tentacoli e una sfera luminosa in cima, davanti a una staccionata e ad alberi low poly viola, di notte",caption:"Il boss: l’albero infestato"},
+      {src:"giochi/ashroot/frame-1.jpg",alt:"Interfaccia di gioco con barra della vita del boss, contatore di cenere e negozio di potenziamenti sulla destra, sopra la scena dell’albero",caption:"Barra della vita, cenere e negozio dei potenziamenti"},
+      {src:"giochi/ashroot/frame-2.jpg",alt:"Interfaccia di gioco durante lo scontro, con la vita del boss quasi esaurita e un numero rosso del danno sopra l’albero",caption:"Lo scontro in corso"}],
+    backstageNota:"", backstage:[], link:[{t:"Gioca la demo su itch.io",u:"https://lollico03.itch.io/ashroot"}] },
+
+  { slug:"tubes", titolo:"Tubes",
+    ruolo:"Gameplay Programmer", motore:"Unity (C#)", tipo:"Progetto universitario", team:"Team di 3 persone",
+    breve:"Avventura narrativa in terza persona con visuale isometrica dall’alto. Gameplay, cutscene e dialoghi.",
+    descrizione:["Un’esperienza narrativa in terza persona con visuale isometrica dall’alto, in cui ho curato l’intera parte di gameplay, esclusi UI e level design.","Qui ho lavorato per la prima volta su cutscene e dialoghi strutturati, diversamente dai miei altri progetti, più orientati a meccaniche e sistemi.","È un progetto a cui sono molto legato e che mi piacerebbe riprendere in futuro."],
+    cover:"giochi/tubes/cover.jpg", clip:"giochi/tubes/anteprima-card.mp4", trailer:"", trailerFile:"giochi/tubes/trailer.mp4",
+    gallery:[
+      {src:"giochi/tubes/tubes-1.png",alt:"Stanza vista dall’alto in visuale isometrica, in bianco e nero con effetto retinato, con due personaggi, tubature a destra e un fascio di luce sul pavimento",caption:"La hall principale"},
+      {src:"giochi/tubes/tubes-2.png",alt:"Stanza isometrica quasi al buio, in bianco e nero retinato, con una zona illuminata in alto a sinistra",caption:"La mensa"},
+      {src:"giochi/tubes/tubes-3.png",alt:"Veduta isometrica dall’alto di una grande struttura a griglia, in bianco e nero retinato, con una piccola figura nell’angolo a destra",caption:"Scale, scale e... scale"},
+      {src:"giochi/tubes/copertina-fronte.jpg",alt:"Copertina immaginaria del gioco, con il titolo Tubes 1911 e una bambina con grembiule in bianco e nero retinato davanti a un grande cerchio",caption:"Copertina immaginaria del gioco"}],
+    backstageNota:"", backstage:[], link:[] }
+];
+
+/* ============ CODICE ============ */
+const $ = s => document.querySelector(s);
+const home = $("#home"), scheda = $("#scheda"), grid = $("#grid");
+
+function media(src, alt, {video=false, label}={}){
+  if(!src) return `<div class="media" role="img" aria-label="${alt||"Segnaposto"}">${label||"Immagine da inserire"}</div>`;
+  return video
+    ? `<div class="media"><video src="${src}" controls muted loop playsinline preload="none" aria-label="${alt}"></video></div>`
+    : `<div class="media"><img src="${src}" alt="${alt}" loading="lazy"></div>`;
+}
+
+/* Copertina con play: al click carica clip MP4 o trailer YouTube */
+function playable(g, kind){
+  const cover = g.cover ? `<img src="${g.cover}" alt="Copertina di ${g.titolo}" loading="lazy">` : `Copertina da inserire`;
+  const has = kind==="clip" ? g.clip : (g.trailer||g.trailerFile);
+  const btn = has ? `<button class="play" data-play="${kind}" data-slug="${g.slug}" aria-label="Riproduci ${kind==="clip"?"anteprima":"trailer"} di ${g.titolo}">▶</button>` : "";
+  return `<div class="media">${cover}${btn}</div>`;
+}
+
+function renderGrid(){
+  grid.innerHTML = GIOCHI.map(g=>`
+    <article class="card${g.big?" big":""}">
+      ${playable(g,"clip")}
+      <div class="info">
+        <h3>${g.titolo}</h3>
+        <ul class="tags"><li>${g.ruolo}</li><li>${g.motore}</li><li>${g.team}</li></ul>
+        <p>${g.breve}</p>
+        <a class="btn" href="#${g.slug}" aria-label="Scopri il progetto ${g.titolo}">Scopri il progetto</a>
+      </div>
+    </article>`).join("");
+}
+
+function renderScheda(g){
+  const gal = g.gallery.length ? `<h2>Screenshot</h2><ul class="gallery">${g.gallery.map(m=>`<li><figure>${media(m.src,m.alt,{video:m.video})}<figcaption>${m.caption||""}</figcaption></figure></li>`).join("")}</ul>` : "";
+  const back = g.backstage.length ? `<details><summary>Mostra il lavoro di sviluppo</summary><p class="note">${g.backstageNota}</p><ul class="gallery">${g.backstage.map(m=>`<li><figure>${media(m.src,m.alt,{video:m.video})}<figcaption>Versione di sviluppo: ${m.caption||""}</figcaption></figure></li>`).join("")}</ul></details>` : "";
+  const links = g.link.length ? `<div class="links">${g.link.map((l,i)=>`<a class="btn${i?" alt":""}" href="${l.u}">${l.t}</a>`).join("")}</div>` : "";
+  scheda.innerHTML = `
+    <a class="back" href="#progetti" data-home>Torna ai progetti</a>
+    <h1 id="titolo-scheda" tabindex="-1">${g.titolo}</h1>
+    <p class="ctx">${g.ruolo} · ${g.motore} · ${g.tipo} · ${g.team}</p>
+    ${playable(g,"trailer")}
+    <div class="desc">${g.descrizione.map(p=>`<p>${p}</p>`).join("")}</div>
+    ${gal}${back}${links}`;
+}
+
+/* click su play */
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-play]"); if(!b) return;
+  const g = GIOCHI.find(x=>x.slug===b.dataset.slug), box = b.parentElement;
+  if(b.dataset.play==="clip"){
+    box.innerHTML = `<video src="${g.clip}" controls autoplay muted loop playsinline aria-label="Anteprima di ${g.titolo}"></video>`;
+  } else if(g.trailerFile && !g.trailer){
+    box.innerHTML = `<video src="${g.trailerFile}" controls autoplay playsinline aria-label="Trailer di ${g.titolo}"></video>`;
+  } else {
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${g.trailer}?autoplay=1" title="Trailer di ${g.titolo}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  }
+});
+
+/* routing con hash (#progetti, #chi-sono, #nome-gioco) */
+function route(){
+  const h = location.hash.slice(1), g = GIOCHI.find(x=>x.slug===h);
+  if(g){
+    renderScheda(g); home.hidden = true; scheda.hidden = false;
+    window.scrollTo(0,0); document.title = g.titolo+" · Portfolio";
+    $("#titolo-scheda").focus({preventScroll:true});
+  } else {
+    scheda.hidden = true; home.hidden = false; document.title = "Junior Game Developer · Portfolio";
+    if(h){ const t = document.getElementById(h); if(t) t.scrollIntoView(); }
+  }
+}
+window.addEventListener("hashchange", route);
+renderGrid(); route();
+</script>
+</body>
+</html>
